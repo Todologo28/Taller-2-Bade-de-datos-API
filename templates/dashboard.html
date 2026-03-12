@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda del dia</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body class="dashboard-body">
+    <header class="topbar">
+      <div class="topbar-menu">&#9776;</div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-user">
+        <span>{{ user.nombre }}</span>
+        <a href="/logout">Salir</a>
+      </div>
+    </header>
+
+    <div class="dashboard-layout">
+      <aside class="sidebar">
+        <div class="sidebar-group">
+          <a href="/dashboard?date={{ today }}" class="sidebar-item active">Inicio</a>
+          <a href="/api/expedientes" class="sidebar-item">Expedientes</a>
+          <a href="/api/agenda?date={{ today }}" class="sidebar-item">Reportes</a>
+        </div>
+        <div class="sidebar-section">Configuracion</div>
+        <div class="sidebar-group">
+          <a href="/api/aseguradoras" class="sidebar-item">Aseguradoras</a>
+          <a href="/api/usuarios" class="sidebar-item">Usuarios</a>
+          <a href="/api/juzgados" class="sidebar-item">Juzgados</a>
+        </div>
+      </aside>
+
+      <main class="dashboard-content">
+        <section class="hero">
+          <div>
+            <h1>Agenda del dia</h1>
+            <p>{{ today }}</p>
+          </div>
+          <form method="get" action="/dashboard" class="date-filter">
+            <label for="date">Fecha</label>
+            <input id="date" type="date" name="date" value="{{ today }}" />
+            <button type="submit">Ver agenda</button>
+          </form>
+        </section>
+
+        <section class="content-grid">
+          <div class="agenda-panel">
+            <div class="agenda-table">
+              <div class="agenda-head">Aseguradora</div>
+              <div class="agenda-head">Asegurado</div>
+              <div class="agenda-head">Juzgado</div>
+              <div class="agenda-head">Hora</div>
+              {% if agenda %}
+                {% for item in agenda %}
+                <div class="agenda-cell">{{ item.aseguradora }}</div>
+                <div class="agenda-cell">{{ item.asegurado }}</div>
+                <div class="agenda-cell">{{ item.juzgado }}</div>
+                <div class="agenda-cell">{{ item.hora }}</div>
+                {% endfor %}
+              {% else %}
+                <div class="agenda-empty">No hay audiencias programadas para esta fecha.</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <aside class="calendar-panel">
+            <div class="calendar-card">
+              <div class="calendar-header">
+                <span>{{ month_label }}</span>
+                <span class="calendar-day-pill">{{ current_day }}</span>
+              </div>
+              <div class="calendar-grid calendar-grid-head">
+                {% for weekday in calendar_data.weekdays %}
+                <div>{{ weekday }}</div>
+                {% endfor %}
+              </div>
+              {% for week in calendar_data.weeks %}
+              <div class="calendar-grid">
+                {% for day in week %}
+                <div
+                  class="calendar-cell{% if day.month != current_month %} calendar-cell-muted{% endif %}{% if day.isoformat() == today %} calendar-cell-active{% endif %}"
+                >
+                  {{ day.day }}
+                </div>
+                {% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+          </aside>
+        </section>
+
+        <section class="stats-row">
+          <article class="stat-card stat-card-pending">
+            <span class="stat-title">Pendientes</span>
+            <strong>{{ counts.pendiente }}</strong>
+          </article>
+          <article class="stat-card stat-card-progress">
+            <span class="stat-title">En curso</span>
+            <strong>{{ counts.en_curso }}</strong>
+          </article>
+          <article class="stat-card stat-card-closed">
+            <span class="stat-title">Cerrados</span>
+            <strong>{{ counts.cerrado }}</strong>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

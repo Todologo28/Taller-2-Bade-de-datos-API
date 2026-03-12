@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ingreso al sistema</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body class="login-body">
+    <main class="auth-shell">
+      <section class="auth-card auth-card-login">
+        <div class="auth-header">
+          <div class="auth-line"></div>
+          <h1>Ingresar a cuenta</h1>
+        </div>
+
+        <form method="post" action="/login" class="auth-form">
+          <input type="text" name="username" placeholder="USUARIO" class="auth-input" required />
+          <input type="password" name="password" placeholder="CONTRASENA" class="auth-input" required />
+          <button type="submit" class="auth-button auth-button-dark">INGRESAR A CUENTA</button>
+          {% if error %}
+          <div class="auth-message auth-message-error">Usuario o contrasena incorrectos.</div>
+          {% endif %}
+        </form>
+
+        <p class="auth-help">Si no tienes cuenta, registrate en el formulario lateral.</p>
+      </section>
+
+      <section class="auth-card auth-card-register">
+        <div class="auth-header">
+          <div class="auth-line"></div>
+          <h2>Crear cuenta</h2>
+        </div>
+
+        <form method="post" action="/register" class="auth-form">
+          <input
+            type="text"
+            name="nombre"
+            value="{{ form_data.nombre }}"
+            placeholder="NOMBRE COMPLETO"
+            class="auth-input"
+            required
+          />
+          <input
+            type="text"
+            name="username"
+            value="{{ form_data.username }}"
+            placeholder="USUARIO"
+            class="auth-input"
+            required
+          />
+          <input type="password" name="password" placeholder="CONTRASENA" class="auth-input" required />
+          <input
+            type="password"
+            name="confirm_password"
+            placeholder="CONFIRMAR CONTRASENA"
+            class="auth-input"
+            required
+          />
+          <button type="submit" class="auth-button auth-button-gold">CREAR CUENTA</button>
+          {% if register_error %}
+          <div class="auth-message auth-message-error">{{ register_error }}</div>
+          {% endif %}
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
